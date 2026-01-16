@@ -430,21 +430,13 @@ def _generate_new_ffs(config: Dict) -> None:
                 str(target_dir / "DxeCoreUncompressed.fv"),
             ],
         ),
-        (
-            "GenSec",
-            [
-                "--sectionalign",
-                "16",
-                "-o",
-                str(target_dir / "DxeCoreUncompressed.fv.sec.guided.dummy"),
-                str(target_dir / "DxeCoreUncompressed.fv.sec"),
-            ],
-        ),
+        # Note: Removed --sectionalign step that added 12 bytes padding causing
+        # SEC assertion failure (expected 0x220004, got 0x220010)
         (
             "LzmaCompress",
             [
                 "-e",
-                str(target_dir / "DxeCoreUncompressed.fv.sec.guided.dummy"),
+                str(target_dir / "DxeCoreUncompressed.fv.sec"),
                 "-o",
                 str(target_dir / "DxeCoreCompressed.fv.bin"),
             ],
